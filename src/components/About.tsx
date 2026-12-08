@@ -6,7 +6,7 @@ import SectionLabel from './ui/SectionLabel';
 import Reveal from './ui/Reveal';
 
 const STATEMENT =
-  'I study Artificial Intelligence & Machine Learning and build full-stack products — LLM-driven document intelligence, payment rails with strict state machines, and SaaS platforms that keep every tenant in its own lane.';
+  'I am a motivated Computer Science and Engineering student focused on programming, data structures and problem solving — building responsive web applications and practical database-driven projects.';
 
 /** Oversized statement whose words light up as you scroll past — like a lamp warming up. */
 function ScrubStatement() {
@@ -81,7 +81,7 @@ export default function About() {
         </div>
       </div>
 
-      <div className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-[2px] border border-line bg-line md:mt-24 md:grid-cols-4">
+      <div className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-[16px] border border-line bg-line md:mt-24 md:grid-cols-4">
         {stats.map((s, i) => (
           <Reveal key={s.label} delay={i * 0.08} className="bg-bg p-6 md:p-8">
             <div className="text-[clamp(2.6rem,5vw,4.5rem)] leading-none font-medium tracking-[-0.05em]">

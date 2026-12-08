@@ -38,7 +38,7 @@ function SkillChip({ name, i }: { name: string; i: number }) {
         transition={{ duration: 4 + (i % 3), repeat: Infinity, ease: 'easeInOut', delay: i * 0.3 }}
       >
         <Magnetic strength={0.4}>
-          <div className="group relative rounded-full border border-line bg-bg px-5 py-3 text-[clamp(1rem,1.5vw,1.25rem)] tracking-[-0.02em] transition-colors duration-300 hover:border-fg hover:bg-fg hover:text-bg">
+          <div className="group relative rounded-[14px] border border-line bg-bg px-5 py-3 text-[clamp(1rem,1.5vw,1.25rem)] tracking-[-0.02em] transition-colors duration-300 hover:border-fg hover:bg-fg hover:text-bg">
             {name}
             {used.length > 0 && (
               <span className="pointer-events-none absolute top-full left-1/2 z-10 mt-2 w-max max-w-[220px] -translate-x-1/2 translate-y-1 rounded-md border border-line bg-surface px-3 py-2 font-mono text-[10px] leading-relaxed tracking-[0.06em] text-muted opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
@@ -115,7 +115,7 @@ export default function Expertise() {
 
         <div className="md:col-span-6 md:col-start-7">
           <div className="md:sticky md:top-32">
-            <div id="skills-panel" role="tabpanel" aria-labelledby={`tab-${cat.id}`} className="relative min-h-[340px] rounded-[2px] border border-line p-6 md:p-10">
+            <div id="skills-panel" role="tabpanel" aria-labelledby={`tab-${cat.id}`} className="relative min-h-[340px] rounded-[16px] border border-line p-6 md:p-10">
               <span aria-hidden="true" className="text-outline pointer-events-none absolute -top-6 right-4 font-serif text-[9rem] leading-none italic select-none md:text-[12rem]">
                 {cat.index}
               </span>

@@ -87,23 +87,32 @@ export default function Experience() {
       <div className="mt-20 md:mt-24">
         <div className="mb-6 flex items-baseline justify-between gap-4">
           <h3 className="font-mono text-[11px] tracking-[0.2em] text-muted uppercase">Certifications · {certifications.length}</h3>
-          <span className="text-xs text-faint">Each links to its credential</span>
+          <span className="text-xs text-faint">From the resume</span>
         </div>
-        <ul className="grid gap-px overflow-hidden rounded-[3px] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="grid gap-px overflow-hidden rounded-[16px] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           {certifications.map((c, i) => (
             <Reveal as="li" key={c.name} delay={(i % 4) * 0.04} y={12} className="h-full bg-bg">
-              <a
-                href={c.link}
-                target="_blank"
-                rel="noreferrer"
-                className="group flex h-full items-start justify-between gap-3 px-4 py-3.5 transition-colors duration-300 hover:bg-fg hover:text-bg"
-              >
+              {c.link ? (
+                <a
+                  href={c.link}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group flex h-full items-start justify-between gap-3 px-4 py-3.5 transition-colors duration-300 hover:bg-fg hover:text-bg"
+                >
                 <span>
                   <span className="block font-mono text-[9.5px] tracking-[0.18em] text-muted uppercase transition-colors group-hover:text-bg/60">{c.issuer}</span>
                   <span className="mt-1 block text-sm leading-snug">{c.name}</span>
                 </span>
                 <ArrowUpRight size={13} className="mt-0.5 shrink-0 opacity-40 transition-all duration-300 group-hover:opacity-100" />
-              </a>
+                </a>
+              ) : (
+                <div className="group flex h-full items-start justify-between gap-3 px-4 py-3.5">
+                  <span>
+                    <span className="block font-mono text-[9.5px] tracking-[0.18em] text-muted uppercase">{c.issuer}</span>
+                    <span className="mt-1 block text-sm leading-snug">{c.name}</span>
+                  </span>
+                </div>
+              )}
             </Reveal>
           ))}
         </ul>

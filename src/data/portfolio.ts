@@ -1,54 +1,60 @@
 /**
- * Every fact on this site comes from Sushmita_Dasari_Resume.pdf.
- * Edit here and the whole site follows. Don't add anything the resume doesn't support.
+ * Every fact on this site comes from Prathyusha Nadamanooru's resume.
+ * Edit here and the whole site follows.
  */
 
 export const profile = {
-  fullName: 'Dasari Venkata Ratna Sri Sushmita',
-  name: 'Sushmita Dasari',
-  first: 'Sushmita',
-  email: 'sushmitadasari17@gmail.com',
-  location: 'Surampalem, Andhra Pradesh',
+  fullName: 'Prathyusha Nadamanooru',
+  name: 'Prathyusha Nadamanooru',
+  first: 'Prathyusha',
+  email: 'nedamanooribalakrishnaish@gmail.com',
+  phone: '7032713957',
+  location: 'Vempalli, Andhra Pradesh',
   timezone: 'Asia/Kolkata',
   links: {
-    linkedin: 'https://www.linkedin.com/in/sushmita-dasari-227a40284/',
-    github: 'https://github.com/Sushmitadasari',
+    linkedin: 'https://www.linkedin.com/in/prathyusha-nadamanooru',
   },
-  resume: '/assets/Sushmita_Dasari_Resume.pdf',
+  resume: '/assets/Prathyusha Nadamanooru.pdf',
   portrait: {
-    src: '/assets/portrait-720.webp',
-    srcSet: '/assets/portrait-420.webp 420w, /assets/portrait-720.webp 720w, /assets/portrait-1100.webp 1100w',
-    width: 1100,
-    height: 1034,
-    alt: 'Portrait of Sushmita Dasari',
+    src: '/assets/main1.png',
+    srcSet: '/assets/main1.png',
+    width: 1664,
+    height: 2496,
+    alt: 'Portrait of Prathyusha Nadamanooru',
   },
-  /** Rotating hero designations — each one is backed by the resume. */
-  roles: ['Full-Stack Developer', 'AI & ML Engineer in the making', 'Java Developer', 'Problem Solver'],
+  roles: [ 'Problem Solver'],
   availability: 'Open to opportunities',
-  interests: ['System Design', 'Cloud Computing (AWS)', 'Machine Learning'],
+  interests: ['Data Structures', 'Problem Solving', 'Web Development'],
 };
 
 export const stats = [
-  { value: 9.1, decimals: 2, suffix: '', label: 'CGPA, B.Tech AI & ML' },
-  { value: 850, decimals: 0, suffix: '+', label: 'DSA problems solved' },
-  { value: 16, decimals: 0, suffix: '', label: 'Industry certifications' },
-  { value: 1, decimals: 0, suffix: ' yr', label: 'Full-stack training' },
+  { value: 2027, decimals: 0, suffix: '', label: 'B.Tech graduation year' },
+  { value: 3, decimals: 0, suffix: '', label: 'Projects completed' },
+  { value: 2, decimals: 0, suffix: '', label: 'Certifications listed' },
+  { value: 5, decimals: 0, suffix: '+', label: 'Programming technologies' },
 ];
 
 export const education = [
   {
-    school: 'Aditya Engineering College',
-    place: 'Surampalem',
-    degree: 'B.Tech, Artificial Intelligence & Machine Learning',
-    period: 'Oct 2023 — Present',
-    score: 'CGPA 9.10',
+    school: 'KLM College for Women',
+    place: 'Andhra Pradesh',
+    degree: 'B.Tech, Computer Science and Engineering',
+    period: '2023 — 2027',
+    score: 'Pursuing',
   },
   {
-    school: 'Sri Chaitanya Junior College',
-    place: 'Kakinada',
-    degree: 'BIEAP, MPC',
-    period: 'Jun 2021 — May 2023',
-    score: '925 / 1000',
+    school: 'Devi Junior College',
+    place: 'Vempalli',
+    degree: 'Intermediate, MPC',
+    period: '2021 — 2023',
+    score: 'Intermediate',
+  },
+  {
+    school: 'Ushakiran High School',
+    place: 'Vempalli',
+    degree: 'SSC',
+    period: '2020 — 2021',
+    score: 'Secondary education',
   },
 ];
 
@@ -58,48 +64,34 @@ export const skillCategories: SkillCategory[] = [
   {
     id: 'languages',
     index: '01',
-    title: 'Languages',
-    blurb: 'Java is home base. Python for AI work, C and C++ for the fundamentals.',
-    skills: ['Java', 'Python', 'C', 'C++', 'JavaScript', 'SQL'],
+    title: 'Programming Languages',
+    blurb: 'A practical foundation across C, Python, Java and SQL.',
+    skills: ['C', 'Python', 'Java', 'SQL'],
   },
   {
     id: 'frontend',
     index: '02',
     title: 'Frontend',
-    blurb: 'Responsive interfaces built with React and the core web platform.',
-    skills: ['React', 'JavaScript', 'HTML', 'CSS'],
+    blurb: 'Building responsive, interactive and user-friendly web interfaces.',
+    skills: ['HTML', 'CSS', 'JavaScript'],
   },
   {
-    id: 'backend',
+    id: 'database',
     index: '03',
-    title: 'Backend',
-    blurb: 'Service-oriented Node.js backends with secure, well-shaped APIs.',
-    skills: ['Node.js', 'Express.js', 'REST APIs', 'Microservices', 'JWT Auth', 'RBAC'],
-  },
-  {
-    id: 'databases',
-    index: '04',
-    title: 'Databases',
-    blurb: 'Relational and document stores, designed with indexing and normalization in mind.',
-    skills: ['PostgreSQL', 'MongoDB', 'MySQL', 'Indexing', 'Normalization'],
-  },
-  {
-    id: 'ai',
-    index: '05',
-    title: 'AI & Machine Learning',
-    blurb: 'An AIML degree, put to work on LLM-powered document intelligence.',
-    skills: ['Machine Learning', 'Deep Learning', 'NLP', 'LLMs', 'Python'],
+    title: 'Database',
+    blurb: 'Working with MySQL for structured application data.',
+    skills: ['MySQL'],
   },
   {
     id: 'tools',
-    index: '06',
-    title: 'Tools & Cloud',
-    blurb: 'Containerised, versioned and ready to deploy.',
-    skills: ['Docker', 'Docker Compose', 'Git', 'GitHub', 'Postman', 'AWS', 'Azure'],
+    index: '04',
+    title: 'Tools',
+    blurb: 'Version control and a focused development workflow.',
+    skills: ['Git', 'GitHub', 'VS Code'],
   },
 ];
 
-export const fundamentals = ['DSA', 'Operating Systems', 'Computer Networks', 'DBMS', 'OOP', 'Collections', 'Multithreading'];
+export const fundamentals = ['C', 'Python', 'Java', 'SQL', 'HTML', 'CSS', 'JavaScript', 'MySQL', 'Git', 'GitHub', 'VS Code'];
 
 export type Metric = { value: string; label: string };
 export type Project = {
@@ -120,72 +112,66 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    id: 'policyguard-ai',
+    id: 'personal-portfolio',
     index: '01',
-    title: 'PolicyGuard AI',
+    title: 'Personal Portfolio Website',
     year: '2026',
-    kind: 'AI · NLP · LLM',
-    summary:
-      'An AI-powered policy analysis platform that reads dense policy documents and answers questions about them — on the web, in a browser extension, on mobile and on desktop.',
-    stack: ['Python', 'NLP', 'LLM', 'REST API'],
+    kind: 'Web · Frontend',
+    summary: 'A responsive portfolio website developed to showcase skills, projects and contact information.',
+    stack: ['HTML', 'CSS', 'JavaScript'],
     contribution: [
-      'Built an AI-powered policy analysis platform across web, browser extension, mobile, and desktop applications, processing 500+ policy documents with 92% accuracy and reducing manual review time by 60% across 8 policy categories.',
-      'Engineered LLM-based Q&A, key-information extraction, and REST API integration for 10+ document types, enabling real-time policy insights and reducing decision turnaround time by 45%.',
+      'Developed a responsive portfolio website using HTML, CSS and JavaScript.',
+      'Designed the interface to present skills, projects and contact information clearly.',
     ],
-    features: ['LLM-based Q&A', 'Key-information extraction', '10+ document types', 'Four client platforms'],
+    features: ['Responsive layout', 'Skills showcase', 'Project showcase', 'Contact information'],
     metrics: [
-      { value: '500+', label: 'Policy documents processed' },
-      { value: '92%', label: 'Accuracy' },
-      { value: '60%', label: 'Less manual review time' },
-      { value: '45%', label: 'Faster decisions' },
+      { value: '3', label: 'Core technologies' },
+      { value: 'HTML', label: 'Structure' },
+      { value: 'CSS', label: 'Styling' },
+      { value: 'JavaScript', label: 'Interaction' },
     ],
-    // Repo on the resume (github.com/Sushmitadasari/PolicyGuard-AI) is private for now — add `github` once public.
     motif: 'scan',
   },
   {
-    id: 'payment-gateway',
+    id: 'student-management-system',
     index: '02',
-    title: 'Payment Gateway System',
+    title: 'Student Management System',
     year: '2026',
-    kind: 'Full-Stack · Fintech · Microservices',
-    summary:
-      'A full-stack UPI and card payment gateway built around a strict payment state machine, packaged as Dockerized microservices.',
-    stack: ['Node.js', 'Express', 'PostgreSQL', 'React', 'Docker'],
+    kind: 'Web · Database',
+    summary: 'A web application built with Python and MySQL to manage student records through CRUD operations.',
+    stack: ['Python', 'MySQL'],
     contribution: [
-      'Built a full-stack UPI & card payment gateway processing 1,000+ transactions at 99.8% uptime with a strict payment state machine (processing → success / failed).',
-      'Dockerized the microservice architecture, cutting deployment setup by 70%; backend optimizations reduced API response time by 40% and tripled throughput under load.',
+      'Built a web application using Python and MySQL.',
+      'Implemented CRUD operations to create, read, update and manage student records.',
     ],
-    features: ['UPI & card payments', 'Strict state machine', 'Dockerized microservices', 'Load-tuned backend'],
+    features: ['Student records', 'Create operation', 'Read operation', 'Update and delete operations'],
     metrics: [
-      { value: '1,000+', label: 'Transactions processed' },
-      { value: '99.8%', label: 'Uptime' },
-      { value: '40%', label: 'Faster API responses' },
-      { value: '3×', label: 'Throughput under load' },
+      { value: 'Python', label: 'Application logic' },
+      { value: 'MySQL', label: 'Database' },
+      { value: 'CRUD', label: 'Core operations' },
+      { value: 'Web', label: 'Application type' },
     ],
-    github: 'https://github.com/Sushmitadasari/Payment-gateway-system-Project',
     motif: 'flow',
   },
   {
-    id: 'multi-tenant-saas',
+    id: 'todo-list',
     index: '03',
-    title: 'Multi-Tenant SaaS Platform',
+    title: 'TO-DO List Application',
     year: '2026',
-    kind: 'SaaS · Security · DevOps',
-    summary:
-      'Shared-database multi-tenancy with strict tenant isolation, four levels of role-based access, and a one-command deployment.',
-    stack: ['Node.js', 'React', 'PostgreSQL', 'Docker Compose'],
+    kind: 'Web · Frontend',
+    summary: 'A simple, interactive to-do list created with JavaScript, HTML and CSS with local storage functionality.',
+    stack: ['JavaScript', 'HTML', 'CSS', 'Local Storage'],
     contribution: [
-      'Architected shared-database multi-tenancy for 50+ concurrent tenants with strict tenant_id isolation and 4-level JWT/RBAC, achieving zero unauthorized-access incidents across 200+ users.',
-      'Implemented Docker Compose one-command deployment, reducing environment setup time from 45 minutes to under 2 minutes.',
+      'Created an interactive TO-DO list application using JavaScript, HTML and CSS.',
+      'Added local storage functionality so saved tasks remain available in the browser.',
     ],
-    features: ['tenant_id isolation', '4-level JWT / RBAC', 'One-command deploy', '50+ concurrent tenants'],
+    features: ['Interactive tasks', 'Local storage', 'Responsive interface', 'Simple task workflow'],
     metrics: [
-      { value: '50+', label: 'Concurrent tenants' },
-      { value: '200+', label: 'Users' },
-      { value: '0', label: 'Unauthorized-access incidents' },
-      { value: '<2 min', label: 'Setup, down from 45' },
+      { value: 'JavaScript', label: 'Interaction' },
+      { value: 'HTML', label: 'Structure' },
+      { value: 'CSS', label: 'Styling' },
+      { value: 'Local', label: 'Browser storage' },
     ],
-    github: 'https://github.com/Sushmitadasari/Multi-Tenant-SaaS-Platform',
     motif: 'tenants',
   },
 ];
@@ -194,32 +180,27 @@ export type TimelineItem = { period: string; title: string; org: string; place?:
 
 export const timeline: TimelineItem[] = [
   {
-    period: 'May 2025 — Jun 2026',
-    title: 'Full-Stack Development Trainee',
-    org: 'Technical Hub Pvt Ltd',
-    place: 'Surampalem, AP',
-    kind: 'Work',
-    points: [
-      'Completed one year of intensive Full-Stack Development training covering frontend, backend, database integration, and deployment workflows.',
-      'Developed responsive, functional web applications — user interfaces, server-side logic, and database connectivity.',
-      'Deployed and managed web applications with version control, debugging, and end-to-end development practices.',
-    ],
-  },
-  {
-    period: 'Oct 2023 — Present',
-    title: 'B.Tech, Artificial Intelligence & Machine Learning',
-    org: 'Aditya Engineering College',
-    place: 'Surampalem',
+    period: '2023 — 2027',
+    title: 'B.Tech, Computer Science and Engineering',
+    org: 'KLM College for Women',
     kind: 'Education',
-    points: ['CGPA 9.10.', 'AIML Branch Topper with a 9.24 SGPA for the semester.'],
+    points: ['Studying Computer Science and Engineering.'],
   },
   {
-    period: 'Jun 2021 — May 2023',
+    period: '2021 — 2023',
     title: 'Intermediate, MPC',
-    org: 'Sri Chaitanya Junior College',
-    place: 'Kakinada',
+    org: 'Devi Junior College',
+    place: 'Vempalli',
     kind: 'Education',
-    points: ['BIEAP — scored 925 / 1000.'],
+    points: ['Completed Intermediate education in Mathematics, Physics and Chemistry.'],
+  },
+  {
+    period: '2020 — 2021',
+    title: 'SSC',
+    org: 'Ushakiran High School',
+    place: 'Vempalli',
+    kind: 'Education',
+    points: ['Completed secondary school education.'],
   },
 ];
 
@@ -227,57 +208,36 @@ export type Recognition = { title: string; org: string; detail: string; kind: st
 
 export const recognitions: Recognition[] = [
   {
-    title: 'Tech Fellow',
-    org: 'AlgoUniversity',
-    kind: 'Fellowship',
-    detail: 'Selected through competitive national selection — advanced DSA, algorithm optimization, and competitive coding.',
+    title: 'Coding challenges and hackathons',
+    org: 'Activities',
+    kind: 'Participation',
+    detail: 'Actively participated in coding challenges and hackathons.',
   },
   {
-    title: 'Semi-Finalist',
-    org: 'Flipkart GRiD 7.0',
-    kind: 'Hackathon',
-    detail: 'Competed among top national engineering talent.',
-    link: 'https://drive.google.com/file/d/16pXA2hssyJqlYMr27wfi6U4bjKDLvh9f/view?usp=drive_link',
+    title: 'Multiple projects completed',
+    org: 'Personal development',
+    kind: 'Projects',
+    detail: 'Consistently improved problem-solving skills through practical projects.',
   },
   {
-    title: 'AIML Branch Topper',
-    org: 'Aditya Engineering College',
-    kind: 'Academic',
-    detail: '9.24 SGPA for the semester.',
-  },
-  {
-    title: '850+ problems solved',
-    org: 'LeetCode · GFG · CodeChef',
-    kind: 'Competitive coding',
-    detail: 'LeetCode 350+ (peak rating 1442) · GFG 300+ (rating 1436) · CodeChef 200+.',
-  },
-  {
-    title: '5-star badges',
-    org: 'HackerRank',
-    kind: 'Competitive coding',
-    detail: 'Five stars in C, Python, Java, and SQL.',
+    title: 'Programming certifications',
+    org: 'Online programs',
+    kind: 'Learning',
+    detail: 'Certified in multiple online programs related to programming and technologies.',
   },
 ];
 
-export type Certification = { issuer: string; name: string; link: string };
+export type Certification = { issuer: string; name: string; link?: string };
 
 export const certifications: Certification[] = [
-  { issuer: 'AWS', name: 'AWS Certified AI Practitioner', link: 'https://drive.google.com/file/d/1h8e5p0a9T6f5gBaOP2ROfwWHZfkkspGn/view?usp=drive_link' },
-  { issuer: 'AWS', name: 'AWS Academy Graduate — Cloud Foundations', link: 'https://www.credly.com/badges/2d4810f9-3dbe-444d-99b9-61312ea5e7df/public_url' },
-  { issuer: 'MongoDB', name: 'MongoDB Certified Associate Developer', link: 'https://www.credly.com/badges/fd3362bd-743a-4c4d-a68e-b1fdc5d46811/public_url' },
-  { issuer: 'GitHub', name: 'GitHub Foundations', link: 'https://drive.google.com/file/d/1o0fkCAMRWTg1oMwxlqu6t6wnOpBv66Vq/view?usp=sharing' },
-  { issuer: 'Oracle', name: 'Java Certified Foundations Associate', link: 'https://drive.google.com/file/d/1g-yyceHtLg_k2RWiOIJqH0MMcGlaH90P/view?usp=sharing' },
-  { issuer: 'Oracle', name: 'Oracle Certified Foundations Associate — Database', link: 'https://drive.google.com/file/d/10-DzabbcH2vHrI6bAohoT8czKRZMa2kV/view?usp=drive_link' },
-  { issuer: 'NPTEL', name: 'Database Management System', link: 'https://drive.google.com/file/d/1MqkJHchXeaGD4S8mzPmEGxEYddAsxAjN/view?usp=drive_link' },
-  { issuer: 'NPTEL', name: 'Fundamentals of Artificial Intelligence', link: 'https://drive.google.com/file/d/1GqyUQ-lrE-bHaN457t6fIdssgGG4HMXf/view?usp=drive_link' },
-  { issuer: 'NPTEL', name: 'Deep Learning', link: 'https://drive.google.com/file/d/1PWSRP5SQDPzkoTCF3A24eIJoSpTwgsff/view?usp=sharing' },
-  { issuer: 'Pearson', name: 'IT Specialist — HTML and CSS', link: 'https://www.credly.com/badges/e4a55298-e396-41d8-a032-283aafe9fab7/public_url' },
-  { issuer: 'Cisco', name: 'HTML Essentials', link: 'https://www.credly.com/badges/eb27ca95-3b2a-4948-bef9-0385d1d49055/public_url' },
-  { issuer: 'Cisco', name: 'CSS Essentials', link: 'https://www.credly.com/badges/3b37497f-6a61-4889-af3c-ed337a460a0b/public_url' },
-  { issuer: 'Cisco', name: 'JavaScript Essentials 1', link: 'https://www.credly.com/badges/9cdd4d55-6ecc-463f-b254-811ccdd0539c/public_url' },
-  { issuer: 'Cisco', name: 'JavaScript Essentials 2', link: 'https://www.credly.com/badges/0e1b036e-4318-4c8e-b750-2aca77314442/public_url' },
-  { issuer: 'Cisco', name: 'Python Essentials 1', link: 'https://www.credly.com/badges/0e21e3eb-d8ef-4770-95d7-dcbd6f8696b1/public_url' },
-  { issuer: 'Udemy', name: 'Microsoft Azure Hands-On (AZ-900, AZ-104, AZ-305)', link: 'https://drive.google.com/file/d/1KrXClhY0nJ3Acxs7DioNf4Q1rpaMvgPT/view?usp=sharing' },
+  {
+    issuer: 'NPTEL',
+    name: 'English Language for Competitive Exams',
+  },
+  {
+    issuer: 'Protronics',
+    name: 'Quantum Fundamentals Program',
+  },
 ];
 
 export const navItems = [
@@ -289,10 +249,9 @@ export const navItems = [
   { id: 'contact', label: 'Contact' },
 ];
 
-/** Which projects use a given skill — used by the Expertise section. */
 export function projectsUsing(skill: string): string[] {
-  const s = skill.toLowerCase().replace(/\.js$/, '');
+  const s = skill.toLowerCase();
   return projects
-    .filter((p) => p.stack.some((t) => t.toLowerCase().replace(/\.js$/, '') === s || (s === 'llms' && t === 'LLM') || (s === 'rest apis' && t === 'REST API') || (s === 'docker' && t.startsWith('Docker'))))
+    .filter((p) => p.stack.some((t) => t.toLowerCase() === s))
     .map((p) => p.title);
 }

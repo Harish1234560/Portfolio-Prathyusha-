@@ -1,16 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useAnimationControls, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { profile } from '../data/portfolio';
 import { scrollToId } from '../lib/scroll';
 import Magnetic from './ui/Magnetic';
-import RotatingBadge from './fx/RotatingBadge';
 import DotField from './fx/DotField';
-import { useTheme } from '../lib/theme';
-import HeroVideo from './HeroVideo';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
-const NAME = 'SUSHMITA';
+const NAME = 'PRATHYUSHA';
 
 function RotatingRole({ start }: { start: boolean }) {
   const [i, setI] = useState(0);
@@ -53,47 +50,9 @@ export default function Hero({ ready }: { ready: boolean }) {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  const filmY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 160]);
   const nameX = useTransform(scrollYProgress, [0, 1], ['0%', reduce ? '0%' : '-18%']);
   const textY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -90]);
   const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
-
-  // Pointer parallax.
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const px = useSpring(mx, { stiffness: 60, damping: 18 });
-  const py = useSpring(my, { stiffness: 60, damping: 18 });
-  const rotY = useTransform(px, (v) => v * 1.1);
-  const rotX = useTransform(py, (v) => v * -0.9);
-  const nameShiftX = useTransform(px, (v) => v * -1.2);
-
-  const [desktop, setDesktop] = useState(() => typeof window !== 'undefined' && window.matchMedia('(min-width: 768px)').matches);
-  useEffect(() => {
-    const mq = window.matchMedia('(min-width: 768px)');
-    const on = () => setDesktop(mq.matches);
-    mq.addEventListener('change', on);
-    return () => mq.removeEventListener('change', on);
-  }, []);
-
-  // Spin a full turn whenever the theme changes (skip the first render).
-  const theme = useTheme();
-  const spin = useAnimationControls();
-  const firstTheme = useRef(true);
-  useEffect(() => {
-    if (firstTheme.current) {
-      firstTheme.current = false;
-      return;
-    }
-    if (reduce) return;
-    spin.set({ rotateY: 0 });
-    void spin.start({ rotateY: 360, transition: { duration: 1.5, ease: [0.76, 0, 0.24, 1] } });
-  }, [theme, reduce, spin]);
-
-  const onMove = (e: React.PointerEvent) => {
-    if (reduce || e.pointerType !== 'mouse') return;
-    mx.set((e.clientX / window.innerWidth - 0.5) * 18);
-    my.set((e.clientY / window.innerHeight - 0.5) * 12);
-  };
 
   const show = ready ? 'show' : 'hidden';
   const fadeIn = (delay: number) => ({
@@ -102,36 +61,10 @@ export default function Hero({ ready }: { ready: boolean }) {
     variants: { hidden: { opacity: 0, y: 18 }, show: { opacity: 1, y: 0, transition: { duration: 1, delay, ease: EASE } } },
   });
 
-  const film = (
-    <motion.div
-      className="group relative h-full"
-      initial={{ clipPath: 'inset(100% -40% 0% -40%)' }}
-      animate={ready ? { clipPath: 'inset(-100% -40% 0% -40%)' } : {}}
-      transition={{ duration: 1.6, delay: 0.3, ease: [0.76, 0, 0.24, 1] }}
-      style={{ perspective: 1400 }}
-    >
-      {/* she turns to face you → a full turn on every light switch → follows the cursor */}
-      <motion.div
-        className="h-full"
-        initial={{ rotateY: reduce ? 0 : -30, z: reduce ? 0 : -140 }}
-        animate={ready ? { rotateY: 0, z: 0 } : {}}
-        transition={{ duration: 2.2, delay: 0.4, ease: EASE }}
-        style={{ transformStyle: 'preserve-3d' }}
-      >
-        <motion.div animate={spin} className="h-full" style={{ transformStyle: 'preserve-3d' }}>
-          <motion.div style={{ rotateY: rotY, rotateX: rotX, transformStyle: 'preserve-3d' }} className="relative h-full">
-            <HeroVideo play={ready} />
-          </motion.div>
-        </motion.div>
-      </motion.div>
-    </motion.div>
-  );
-
   return (
     <section
       id="home"
       ref={ref}
-      onPointerMove={onMove}
       className="relative isolate flex min-h-[100svh] flex-col overflow-hidden px-4 pt-24 md:h-[100svh] md:min-h-[700px] md:px-8 md:pt-28"
       aria-label="Introduction"
     >
@@ -141,19 +74,6 @@ export default function Hero({ ready }: { ready: boolean }) {
         style={{ background: 'radial-gradient(50% 50% at 70% 30%, var(--glow), transparent 70%)' }}
       />
       <DotField />
-
-      {/* Desktop film: big, anchored to the floor, standing in front of the giant name */}
-      {desktop && (
-      <motion.div
-        style={{ y: filmY }}
-        className="pointer-events-auto absolute right-[2vw] bottom-0 z-10 h-[calc(100svh-4.5rem)] max-h-[1040px] lg:right-[5vw]"
-      >
-        {film}
-        <div className="absolute bottom-[22%] -left-[16%] z-20">
-          <RotatingBadge ready={ready} />
-        </div>
-      </motion.div>
-      )}
 
       <div className="relative flex flex-1 flex-col justify-center pb-6 md:pb-20">
         <motion.div style={{ y: textY, opacity: fade }} className="relative z-20 md:max-w-[52%]">
@@ -180,10 +100,10 @@ export default function Hero({ ready }: { ready: boolean }) {
         {/* The giant name. She stands in front of it (z-10 film vs z-0 name). */}
         <motion.h1
           style={{ x: nameX }}
-          className="relative z-0 -mx-1 mt-2 text-[18.6vw] md:text-[clamp(4.4rem,20.5vw,22rem)] leading-[0.8] font-semibold tracking-[-0.065em] whitespace-nowrap select-none md:-mx-2"
+          className="relative z-0 -mx-1 mt-2 text-[15vw] md:text-[clamp(4rem,16vw,18rem)] leading-[0.8] font-semibold tracking-[-0.065em] whitespace-nowrap select-none md:-mx-2"
           aria-label={`Hello, I'm ${profile.name}`}
         >
-          <motion.span aria-hidden="true" className="inline-block" style={{ x: nameShiftX }}>
+          <motion.span aria-hidden="true" className="inline-block">
             {NAME.split('').map((c, i) => (
               <span key={i} className="inline-block overflow-hidden pb-[0.06em] align-bottom">
                 <motion.span
@@ -203,7 +123,7 @@ export default function Hero({ ready }: { ready: boolean }) {
 
         <motion.div style={{ y: textY, opacity: fade }} className="relative z-20 mt-8 md:mt-10 md:max-w-[46%] lg:max-w-[40%]">
           <motion.p {...fadeIn(0.7)} className="max-w-[36ch] text-[clamp(1.05rem,1.5vw,1.35rem)] leading-[1.4] tracking-[-0.015em] text-muted">
-            A developer who turns ideas into <span className="text-fg">digital experiences</span> — from LLM-powered platforms to payment systems.
+            A developer who turns ideas into <span className="text-fg">practical digital experiences</span> — with web interfaces and database-backed applications.
           </motion.p>
 
           <motion.div {...fadeIn(0.9)} className="mt-8 flex flex-wrap items-center gap-3">
@@ -214,7 +134,7 @@ export default function Hero({ ready }: { ready: boolean }) {
                   e.preventDefault();
                   scrollToId('projects');
                 }}
-                className="group inline-flex items-center gap-3 rounded-full bg-fg px-6 py-3.5 text-sm font-medium text-bg"
+                className="group inline-flex items-center gap-3 rounded-[12px] border border-fg bg-fg px-6 py-3.5 text-sm font-medium text-bg"
               >
                 View selected work
                 <ArrowDownRight size={16} className="transition-transform duration-500 group-hover:rotate-[-45deg]" />
@@ -224,7 +144,7 @@ export default function Hero({ ready }: { ready: boolean }) {
               <a
                 href={profile.resume}
                 download
-                className="group inline-flex items-center gap-3 rounded-full border border-line bg-bg/70 px-6 py-3.5 text-sm font-medium backdrop-blur-sm transition-colors hover:border-fg"
+                className="group inline-flex items-center gap-3 rounded-[12px] border border-line bg-bg/70 px-6 py-3.5 text-sm font-medium backdrop-blur-sm transition-colors hover:border-fg"
               >
                 Download résumé
                 <ArrowUpRight size={16} className="transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -233,8 +153,6 @@ export default function Hero({ ready }: { ready: boolean }) {
           </motion.div>
         </motion.div>
 
-        {/* Mobile film: full width under the intro */}
-        {!desktop && <div className="relative z-10 -mx-4 mt-10 h-[min(78svh,140vw)]">{film}</div>}
       </div>
 
       <motion.div
@@ -249,7 +167,7 @@ export default function Hero({ ready }: { ready: boolean }) {
           </span>
           Scroll to explore
         </button>
-        <span className="hidden sm:block">B.Tech AI &amp; ML · CGPA 9.10</span>
+        <span className="hidden sm:block">B.Tech CSE · 2023–2027</span>
         <LocalTime />
       </motion.div>
     </section>

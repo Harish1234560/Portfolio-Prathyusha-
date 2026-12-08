@@ -57,7 +57,7 @@ function ProjectCard({ p, i, onOpen }: { p: Project; i: number; onOpen: () => vo
             data-cursor-label="Open"
             aria-label={`Open case study: ${p.title}`}
             style={{ rotateX: srx, rotateY: sry, transformStyle: 'preserve-3d' }}
-            className="group relative block aspect-[16/11] w-full overflow-hidden rounded-[3px] border border-line text-left"
+            className="group relative block aspect-[16/11] w-full overflow-hidden rounded-[16px] border border-line text-left"
           >
             <div className="absolute inset-0 transition-transform duration-[1.2s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.05]">
               <ProjectVisual motif={p.motif} cover />
@@ -95,7 +95,7 @@ function ProjectCard({ p, i, onOpen }: { p: Project; i: number; onOpen: () => vo
             ))}
           </ul>
           <div className="mt-auto flex flex-wrap items-center gap-5 pt-6">
-            <button type="button" onClick={onOpen} className="group inline-flex items-center gap-2 border-b border-fg pb-0.5 text-sm font-medium">
+            <button type="button" onClick={onOpen} className="group inline-flex items-center gap-2 rounded-[10px] border border-fg px-3 py-2 text-sm font-medium">
               Case study
               <ArrowRight size={14} className="transition-transform duration-500 group-hover:translate-x-1" />
             </button>
@@ -164,7 +164,7 @@ function CaseStudy({ p, onClose, onNext }: { p: Project; onClose: () => void; on
         animate={{ y: '0%' }}
         exit={{ y: '100%' }}
         transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
-        className="absolute inset-x-0 bottom-0 h-[94svh] overflow-y-auto overscroll-contain rounded-t-[20px] border-t border-line bg-bg"
+        className="absolute inset-x-0 bottom-0 h-[94svh] overflow-y-auto overscroll-contain rounded-t-[24px] border border-line bg-bg"
       >
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-bg/90 px-4 py-4 backdrop-blur md:px-10">
           <span className="font-mono text-[11px] tracking-[0.2em] text-muted uppercase">
@@ -192,7 +192,7 @@ function CaseStudy({ p, onClose, onNext }: { p: Project; onClose: () => void; on
             </h2>
             <p className="mt-8 max-w-[52ch] text-[clamp(1.1rem,1.6vw,1.4rem)] leading-[1.45] text-muted">{p.summary}</p>
 
-            <div className="mt-12 aspect-[16/9] overflow-hidden rounded-[3px] border border-line md:aspect-[21/9]">
+            <div className="mt-12 aspect-[16/9] overflow-hidden rounded-[16px] border border-line md:aspect-[21/9]">
               <ProjectVisual motif={p.motif} cover />
             </div>
 

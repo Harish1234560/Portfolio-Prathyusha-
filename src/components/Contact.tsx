@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll } from 'framer-motion';
-import { ArrowUp, ArrowUpRight, Check, Copy, Download, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, Check, Copy, Download, Linkedin, Mail } from 'lucide-react';
 import { profile } from '../data/portfolio';
 import { scrollToId } from '../lib/scroll';
 import SectionLabel from './ui/SectionLabel';
@@ -24,7 +24,7 @@ function CopyEmail() {
           window.location.href = `mailto:${profile.email}`;
         }
       }}
-      className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm text-muted transition-colors hover:border-fg hover:text-fg"
+      className="inline-flex items-center gap-2 rounded-[12px] border border-line px-4 py-2 text-sm text-muted transition-colors hover:border-fg hover:text-fg"
       aria-live="polite"
     >
       {copied ? <Check size={14} /> : <Copy size={14} />}
@@ -54,7 +54,6 @@ function BackToTop() {
 
 const links = [
   { label: 'LinkedIn', href: profile.links.linkedin, icon: Linkedin, note: 'Connect' },
-  { label: 'GitHub', href: profile.links.github, icon: Github, note: '@Sushmitadasari' },
   { label: 'Email', href: `mailto:${profile.email}`, icon: Mail, note: 'Write to me' },
   { label: 'Résumé', href: profile.resume, icon: Download, note: 'PDF', download: true },
 ];
@@ -88,8 +87,8 @@ export default function Contact() {
               <CopyEmail />
               <Magnetic>
                 <a
-                  href={`mailto:${profile.email}?subject=${encodeURIComponent("Hello Sushmita — let's work together")}`}
-                  className="group inline-flex items-center gap-2 rounded-full bg-fg px-5 py-2 text-sm font-medium text-bg"
+                  href={`mailto:${profile.email}?subject=${encodeURIComponent("Hello Prathyusha — let's work together")}`}
+                  className="group inline-flex items-center gap-2 rounded-[12px] border border-fg bg-fg px-5 py-2 text-sm font-medium text-bg"
                 >
                   Start a conversation
                   <ArrowUpRight size={14} className="transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

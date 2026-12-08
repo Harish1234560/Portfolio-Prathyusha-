@@ -2,10 +2,9 @@ import { useEffect, useRef } from 'react';
 import { prefersReducedMotion } from '../../lib/theme';
 
 /**
- * Sushmita stands at the centre of three tilted, gyroscope-like orbits of her skills.
+ * Prathyusha stands at the centre of three tilted, gyroscope-like orbits of her skills.
  *
- * — She faces you by default. Scrolling turns her (an 80-frame turntable cut from video);
- *   when scrolling stops she eases back round to face front.
+ * — The static portrait at the centre uses the same image as the hero.
  * — Each ring carries two skill categories, has a visible orbit path and a glowing comet.
  *   Skills nearer the viewer grow and pass in front of her; those behind soften out of focus.
  *
@@ -13,7 +12,7 @@ import { prefersReducedMotion } from '../../lib/theme';
  * in every browser. Drag or arrow keys spin her too.
  */
 
-const SPRITE = { src: '/assets/spin-sprite.webp', frames: 80, cols: 10, fw: 300, fh: 830 };
+const SPRITE = { src: '/assets/main1.png', frames: 1, cols: 1, fw: 1664, fh: 2496 };
 const PERSPECTIVE = 1500;
 
 type Ring = {
@@ -76,8 +75,7 @@ export default function TechOrbit({ rings: groups }: { rings: string[][] }) {
     let spriteReady = false;
     const paintFigure = (force = false) => {
       if (!spriteReady) return;
-      const deg = ((-spin % 360) + 360) % 360;
-      const f = Math.round((deg / 360) * SPRITE.frames) % SPRITE.frames;
+      const f = 0;
       if (f === frame && !force) return;
       frame = f;
       const c = canvas.current!;
@@ -310,7 +308,7 @@ export default function TechOrbit({ rings: groups }: { rings: string[][] }) {
       ref={stage}
       tabIndex={0}
       role="img"
-      aria-label={`Sushmita at the centre of three orbits of her skills: ${groups.flat().join(', ')}. Scroll, drag or use the arrow keys to turn her.`}
+      aria-label={`Prathyusha at the centre of three orbits of her skills: ${groups.flat().join(', ')}. Scroll, drag or use the arrow keys to turn her.`}
       data-cursor="pull"
       data-cursor-label="Spin"
       className="orbit-stage relative h-[78svh] max-h-[760px] min-h-[520px] cursor-grab touch-pan-y overflow-hidden select-none active:cursor-grabbing md:h-[94svh] md:max-h-[980px] md:min-h-[640px]"

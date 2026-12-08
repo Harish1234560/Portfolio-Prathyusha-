@@ -191,47 +191,6 @@ html.lenis body {
   .grain { display: none; }
 }
 
-/* ───────── Hero film: one transparent video, two lighting identities ───────── */
-.hero-film__media {
-  position: relative;
-  z-index: 1;
-  transition: filter 0.9s var(--ease-out-expo);
-  /* light: crisp, bright, natural skin */
-  filter: brightness(1.03) contrast(1.02) saturate(1.02) drop-shadow(0 30px 40px rgba(20, 20, 20, 0.08));
-}
-.hero-film__pool {
-  pointer-events: none;
-  position: absolute;
-  opacity: 0;
-  transition: opacity 1.1s var(--ease-out-expo);
-}
-
-/* dark: overhead theatre spotlight, rim light, chiaroscuro falloff */
-:root[data-theme='dark'] .hero-film__media {
-  filter: brightness(0.9) contrast(1.12) saturate(0.92) drop-shadow(0 0 0.6px rgba(255, 255, 255, 0.55)) drop-shadow(0 -3px 10px rgba(255, 255, 255, 0.1));
-}
-:root[data-theme='dark'] .hero-film__pool {
-  opacity: 1;
-}
-.hero-film__pool {
-  z-index: 0;
-  left: 50%;
-  bottom: -4%;
-  width: 110%;
-  height: 18%;
-  transform: translateX(-50%);
-  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.09), transparent 70%);
-}
-/* after the walk: a barely-there breathing idle so she never freezes */
-.hero-film.is-idle .hero-film__media {
-  transform-origin: 50% 100%;
-  animation: breathe 5.5s ease-in-out infinite;
-}
-@keyframes breathe {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.006) translateY(-0.5px); }
-}
-
 /* Spinning figure inside the skills orbit */
 .spin-figure {
   opacity: 0;
