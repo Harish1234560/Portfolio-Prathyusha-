@@ -57,6 +57,6 @@ export function useTheme(): Theme {
       return () => listeners.delete(cb);
     },
     getTheme,
-    () => 'dark' as Theme,
+    () => 'light' as Theme,
   );
 }
